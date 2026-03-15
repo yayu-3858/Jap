@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konnichiwa Learner</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 300px; margin-bottom: 20px; }
+        .character { font-size: 80px; color: #d32f2f; margin: 0; }
+        .romaji { font-size: 24px; color: #555; visibility: hidden; margin-top: 10px; }
+        .romaji.show { visibility: visible; }
+        button { background: #d32f2f; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: 0.3s; margin: 5px; }
+        button:hover { background: #b71c1c; }
+        .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 400px; }
+        .grid-item { background: #fff; padding: 10px; border-radius: 5px; text-align: center; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <h1>🇯🇵 Japanese Flashcards</h1>
+    
+    <div class="card">
+        <p class="character" id="charDisplay">あ</p>
+        <p class="romaji" id="romajiDisplay">a</p>
+        <button onclick="toggleAnswer()">Show/Hide Answer</button>
+        <button onclick="nextCard()">Next Character</button>
+    </div>
+
+    <h3>Reference Chart</h3>
+    <div class="grid" id="referenceGrid"></div>
+
+    <script>
+        const hiragana = [
+            {h: 'あ', r: 'a'}, {h: 'い', r: 'i'}, {h: 'う', r: 'u'}, {h: 'え', r: 'e'}, {h: 'お', r: 'o'},
+            {h: 'か', r: 'ka'}, {h: 'き', r: 'ki'}, {h: 'く', r: 'ku'}, {h: 'け', r: 'ke'}, {h: 'こ', r: 'ko'},
+            {h: 'さ', r: 'sa'}, {h: 'し', r: 'shi'}, {h: 'す', r: 'su'}, {h: 'せ', r: 'se'}, {h: 'そ', r: 'so'}
+        ];
+
+        let currentIndex = 0;
+
+        function toggleAnswer() {
+            document.getElementById('romajiDisplay').classList.toggle('show');
+        }
+
+        function nextCard() {
+            currentIndex = Math.floor(Math.random() * hiragana.length);
+            document.getElementById('charDisplay').innerText = hiragana[currentIndex].h;
+            document.getElementById('romajiDisplay').innerText = hiragana[currentIndex].r;
+            document.getElementById('romajiDisplay').classList.remove('show');
+        }
+
+        // Build Reference Grid
+        const grid = document.getElementById('referenceGrid');
+        hiragana.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'grid-item';
+            div.innerHTML = `<strong>${item.h}</strong><br><small>${item.r}</small>`;
+            grid.appendChild(div);
+        });
+    </script>
+</body>
+</html>
